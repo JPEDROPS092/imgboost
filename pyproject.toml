@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imgboost"
+version = "0.1.0"
+description = "Melhore a qualidade de imagens com IA - Processamento avançado para documentos, screenshots e fotos"
+readme = "README.md"
+authors = [
+    {name = "João Pedro Silva", email = "jpedrops092@gmail.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+keywords = ["image", "processing", "ai", "enhancement", "super-resolution", "ocr", "document"]
+requires-python = ">=3.8"
+dependencies = [
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "click>=8.1.0",
+    "scikit-image>=0.21.0",
+    "tqdm>=4.65.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/JPEDROPS092/imgboost"
+Documentation = "https://github.com/JPEDROPS092/imgboost#readme"
+Repository = "https://github.com/JPEDROPS092/imgboost"
+Issues = "https://github.com/JPEDROPS092/imgboost/issues"
+
+[project.scripts]
+imgboost = "imgboost.cli:cli"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["imgboost*"]
+exclude = ["tests*", "docs*"]
